@@ -41,10 +41,33 @@ The only type in this src with methods is `class Graph`, they are:
 ## 4: Details.
 
 #### constructor()
+Sets up state in self.
+<br>><br>
+
 #### formatD3Nodes()
+Returns all nodes contained in this instance in a format that works for D3JS.
+<br>><br>
+
 #### formatD3Edges()
+Returns all edges contained in this instance in a format that works for D3JS.
+<br>><br>
+
 #### preservedNodeChan()
+Get all special nodes (marked as preserved) contained in this instance -- in an array that is ordered by their generations (ascending order).
+<br>><br>
+
 #### trimGeneration(force=false)
+Removes all expired data, specifically Nodes that have exceeded the specified <GRAPHCONFIG.graphGenerationCount> and all associated edges. This also ticks the generation count in each Node. Toggling <force> to true will also removed all preserved Nodes.
+<br>><br>
+
 #### async recalculateEdges()
+Re-calculates all edges by checking with the api. As such, this method can be very expensive.
+<br>><br>
+
 #### async addInitialGenerationBySeedNode(seedNode, pullNeigh=true)
+This method evolves this Graph instance. It uses a seed, which is expected to be a Node (or undefined for random). The seed will be added to this graph, along with any neighbours (disabled with <pullNeigh>=false) which are found by the api. This method also recalculates all edges at the end (and ticks generations).
+<br>><br>
+
 #### async addInitialGeneration(nodeID=undefined, nodeTitle=undefined, pullNeigh=true)
+Like `async addInitialGenerationBySeedNode(seedNode, pullNeigh=true)` but where only the ID and title of a seed node is known.
+<br>><br>
