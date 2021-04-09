@@ -14,4 +14,3 @@ File appearance in repo:
 - [d3prefabs.js](d3prefabs.js)                    <br>
 - [d3state.js](d3state.js)                        <br>
 - [graphtypes.js](graphtypes.js)                  <br>
-- [App.js](App.js)                                <br>
