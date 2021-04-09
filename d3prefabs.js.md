@@ -72,3 +72,13 @@ Configure and return d3 graph nodes. It creates a composite group consisting of 
 <br><br>
 
 #### function apply(config)
+Applies d3js force simulation of the groups added in the config object, which is expected to have the following form:
+```
+{
+  nodes           : array, // same as 'nodes' in the config of function nodeGroup(config)
+  nodeGroup       : obj,   // what is returned by function nodeGroup(config)
+  edges           : array, // same as 'edges' in the config of function linkGroup(config)
+  linkGroup       : obj,   // what is returned by function linkGroup(config)
+  forceSimulation : obj    // what is returned by function forceSimulation(config)
+}
+```
