@@ -4,6 +4,7 @@ This document describes code which is used to directly interact with d3js (used 
 
 ----
 ## 3: Index.
+Note, for example of how these are used, see [d3state.js](https://github.com/crunchypi/wikinodes-app/wiki/d3state.js).
 - [```function svg(config)```](#function-svgconfig)
 - [```function forceSimulation(config)```](#function-forcesimulationconfig)
 - [```function linkGroup(config)```](#function-linkgroupconfig)
@@ -36,11 +37,11 @@ Configures d3.forceSimulation and accepts a config object where:
 <br>
 
 #### function linkGroup(config)
-Configure graph links (/edges/relationships) between nodes in the d3js graph. Accepts a config object where:
+Configure and return graph links (/edges/relationships) between nodes in the d3js graph. Accepts a config object where:
 ```
 {
-  svg         : string, // ID for the group.
-  containerID : object, // container svg. See svg(config) 
+  svg         : string, // container svg. See svg(config)
+  containerID : object, // ID for the group.
   oldLinkGroup: object, // what this func returns. Used for appending old+new (so updating).
   edges       : array,  // link data. objects with form {source:num,target:num}, where nums must be valid node IDs (see nodeGroup func)
   linkWidth   : number, // thickness of edges.
@@ -48,9 +49,26 @@ Configure graph links (/edges/relationships) between nodes in the d3js graph. Ac
 }
 ```
 
-<br><br>
+<br>
 
 #### function nodeGroup(config)
+Configure and return d3 graph nodes. It creates a composite group consisting of nodes used for data, visual layer & labels. Accepts a config object where:
+```
+{
+  svg          : string,        // container svg. See svg(config)
+  containerID  : string,        // ID for the composite group.
+  oldNodeGroup : obj,           // what this func returns. Used for appending old+new (so updating).
+  nodes        : array,         // node data. See ./graphtypes.js for example.
+  nodeSize     : num,           // width of a node.
+  nodeColorFunc: func(node),    // func which returns a color string (like '#ff00ff')
+  clickEvent   : func(e, node), // callback for when a node is clicked.
+  labelOffsetX : num,           // x offset relative to node position.
+  labelOffsetY : num,           // y offset relative to node position.
+  labelColor   : func(node),    // func which returns a color string (like '#ff00ff')
+  linkGroup    : obj            // what is returned by function linkGroup(config)
+}
+```
+
 <br><br>
 
 #### function apply(config)
