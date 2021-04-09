@@ -3,7 +3,7 @@
 This is the 'index' page which is mainly used for explaining how the wiki can be used as a reference manual.
 
 ## Using this documentation: How do?
-On the right is a navigation bar which represents all JS/JSX files as they appear in the filesystem hierarchy (node_modules is naturally excluded, as well as CSS and React boilerplate). The documentation/pages are generally structured like this:
+On the right is a navigation bar which represents all JS/JSX files as they appear in the filesystem hierarchy (node_modules is naturally excluded, as well as CSS and React boilerplate). Note; all React component files start with a capital letter. The documentation/pages are generally structured like this:
 
 - A brief explanation/reason for why the file was created (context).
 - Index of functions/methods.
