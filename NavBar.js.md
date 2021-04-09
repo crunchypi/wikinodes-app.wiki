@@ -6,7 +6,7 @@ Nice-to-have navigation bar for the top.
 ## 3: Index.
 
 Note, method(s) listed below are attached to `class NavBar extends Component`
-- [```render()```](render)
+- [```render()```](#render)
 ----
 
 ## 4: Details.
