@@ -6,7 +6,7 @@ The component described here is created such that users can directly search the 
 ## 3: Index.
 Note, the methods listed below are of `class SearchBar extends Component`
 - [```done = () => {...}```](#done----)
-- [```textInput = () => {...}```(#textinput----)
+- [```textInput = () => {...}```](#textinput----)
 - [```render()```](#render)
 
 ----
